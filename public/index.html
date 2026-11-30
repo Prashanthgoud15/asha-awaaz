@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASHA Awaaz · Voice-first health register</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+
+  <header class="top">
+    <div class="logo">
+      <div class="mark">
+        <svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 17h6l3-9 5 17 4-12 2 4h8"/>
+        </svg>
+      </div>
+      <div>
+        <b data-i18n="title">ASHA Awaaz</b>
+        <small data-i18n="sub"></small>
+      </div>
+    </div>
+    <div class="seg" id="langs">
+      <button data-lang="en" class="active">English</button>
+      <button data-lang="hi">हिन्दी</button>
+      <button data-lang="te">తెలుగు</button>
+      <button data-lang="ta">தமிழ்</button>
+      <button data-lang="kn">ಕನ್ನಡ</button>
+      <button data-lang="mr">मराठी</button>
+    </div>
+  </header>
+
+  <div id="voiceWarn" class="warn" hidden></div>
+
+  <main class="layout">
+    <section class="panel phone">
+      <div class="panel-head">
+        <span class="pulse-dot"></span>
+        <b data-i18n="phone"></b>
+        <em class="live" data-i18n="live"></em>
+      </div>
+
+      <ol class="steps" id="steps">
+        <li data-step="name"><i>1</i><span data-i18n="stepName"></span></li>
+        <li data-step="month"><i>2</i><span data-i18n="stepMonth"></span></li>
+        <li data-step="bp"><i>3</i><span data-i18n="stepBp"></span></li>
+        <li data-step="symptoms"><i>4</i><span data-i18n="stepSym"></span></li>
+      </ol>
+
+      <div class="chat" id="chat"></div>
+
+      <div class="tiles">
+        <div class="tile" id="tName"><small data-i18n="name"></small><b id="fName">-</b></div>
+        <div class="tile" id="tMonth"><small data-i18n="month"></small><b id="fMonth">-</b></div>
+        <div class="tile" id="tBp"><small data-i18n="bp"></small><b id="fBp">-</b></div>
+        <div class="tile" id="tSym"><small data-i18n="symptoms"></small><b id="fSymptoms">-</b></div>
+      </div>
+
+      <div id="result" class="result" hidden></div>
+
+      <div class="mic-zone">
+        <button id="mic" type="button" aria-label="Speak">
+          <span class="mic-icon">
+            <svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>
+            </svg>
+          </span>
+          <span class="bars"><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+        <div id="status" class="status"></div>
+        <input id="typed" autocomplete="off">
+      </div>
+
+      <div class="chips demo">
+        <small data-i18n="demoTitle"></small>
+        <div>
+          <button data-lang="en" data-text="Lakshmi, 8th month, BP 150/100, feet swollen, headache since morning">English · Danger</button>
+          <button data-lang="hi" data-text="सीता, 7 महीना, BP 130/85, पैरों में सूजन">हिन्दी · Watch</button>
+          <button data-lang="te" data-text="రాధ, 6 నెల, BP 150/100, తలనొప్పి, వాపు">తెలుగు · Danger</button>
+          <button data-lang="ta" data-text="மீனா, 7 மாதம், BP 150/100, தலைவலி, வீக்கம்">தமிழ் · Danger</button>
+          <button data-lang="kn" data-text="ಲಕ್ಷ್ಮಿ, 8 ತಿಂಗಳು, BP 145/95, ತಲೆನೋವು">ಕನ್ನಡ · Danger</button>
+          <button data-lang="mr" data-text="सुनीता, 6 महिना, BP 128/84, पायाला सूज">मराठी · Watch</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel dash">
+      <div class="panel-head">
+        <span class="pulse-dot green"></span>
+        <b data-i18n="boardTitle"></b>
+        <em class="live" data-i18n="live"></em>
+      </div>
+      <div id="toasts"></div>
+      <div class="stats" id="stats"></div>
+      <div class="mixwrap">
+        <small data-i18n="mix"></small>
+        <div class="mix" id="mix"></div>
+      </div>
+      <h3 data-i18n="queueTitle"></h3>
+      <div id="board"></div>
+    </section>
+  </main>
+
+  <p class="foot" data-i18n="disclaimer"></p>
+
+  <script src="js/config.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
